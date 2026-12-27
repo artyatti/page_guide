@@ -199,13 +199,19 @@
     .sig-title { font-size: 17px; font-weight: 700; margin: 0; }
     .sig-meta { font-size: 12px; color: var(--muted); }
 
-    .sheets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    /* 무조건 2개씩 배치 */
+    .sheets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
 
     .sheet-card {
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       background: var(--surface-2);
+      min-width: 0;
     }
 
     .sheet-label {
@@ -244,18 +250,19 @@
       justify-content: space-between;
     }
 
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
     .page-slot {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
+      padding: 10px;
       background-color: #fff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
       min-height: 185px;
+      min-width: 0;
       position: relative;
       overflow: hidden;
     }
@@ -307,14 +314,13 @@
       );
     }
 
-    .pattern-monthly-left,
-    .pattern-monthly-right,
+    .pattern-monthly,
     .pattern-weekly-vertical,
     .pattern-weekly-horizontal {
       background-color: #fffefa;
     }
 
-    /* 월간스케줄 (좌: 체크 + 일·월·화 / 우: 수·목·금·토) */
+    /* 월간스케줄 (짝수 좌: 체크+일·월·화 / 홀수 우: 수·목·금·토) */
     .mini-monthly-half {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -360,10 +366,10 @@
     }
     .mini-mh-cell:last-child { border-bottom: 0; }
 
-    /* 주간 달력 - 세로형 (8칸: 체크리스트 1칸 + 7일) */
+    /* 주간 달력 - 세로형 (짝수 좌: ✓·월·화·수 / 홀수 우: 목·금·토·일) */
     .mini-weekly-v {
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -401,7 +407,7 @@
       gap: 7px;
     }
 
-    /* 주간 달력 - 가로형 (좌 4일 / 우 3일 + 체크리스트 1칸) */
+    /* 주간 달력 - 가로형 (짝수 좌: 월·화·수·목 / 홀수 우: 금·토·일·체크리스트) */
     .mini-weekly-h {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -505,21 +511,6 @@
 
     .memo-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-      box-shadow: var(--shadow);
-    }
-
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: center; vertical-align: middle; }
-    th { background: var(--surface-2); font-weight: 700; color: var(--muted); }
-
-    .cell-box { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 116px; }
-    .cell-box.highlight { outline: 2px solid var(--accent); border-radius: 8px; padding: 4px; background: var(--accent-soft); }
-
     .flipbook-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -584,6 +575,9 @@
     @media (max-width: 720px) {
       .spread-stage { grid-template-columns: 1fr; min-height: auto; }
       .spread-stage::after { display: none; }
+      .sheets-grid { gap: 10px; }
+      .sheet-card { padding: 10px; }
+      .page-slot { padding: 8px; }
     }
 
     @media print {
@@ -593,7 +587,7 @@
       }
       header, .controls-card, .view-bar, .banner, .flipbook-top, .slider-row, .thumb-strip, .memo-btn, .pattern-select, .no-print { display: none !important; }
       body { background: #fff; }
-      .sig-box, .sheet-card, .table-wrap { box-shadow: none; break-inside: avoid; }
+      .sig-box, .sheet-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
@@ -644,7 +638,6 @@
     <div class="view-bar">
       <div class="segmented" role="tablist">
         <button type="button" class="active" data-view="cards">카드형(펼침면)</button>
-       <!-- <button type="button" data-view="table">표형</button> -->
         <button type="button" data-view="flipbook">책자 미리보기</button>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
@@ -656,22 +649,6 @@
     <div class="banner" id="blankBanner" style="display:none;"></div>
 
     <section id="cardsView" class="signatures"></section>
-
-    <section id="tableView" class="table-wrap" style="display:none;">
-      <table>
-        <thead>
-          <tr>
-            <th>대지</th>
-            <th>종이</th>
-            <th>앞면 좌</th>
-            <th>앞면 우</th>
-            <th>뒷면 좌</th>
-            <th>뒷면 우</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </section>
 
     <section id="flipbookView" class="flipbook-wrap" style="display:none;">
       <div class="flipbook-top">
@@ -728,15 +705,14 @@
     const MAX_PAGES = 1600;
 
     const PATTERNS = [
-      { value: 'monthly-left', label: '월간스케줄(좌)' },
-      { value: 'monthly-right', label: '월간스케줄(우)' },
-      { value: 'weekly-vertical', label: '달력(주간 - 세로형)' },
-      { value: 'weekly-horizontal', label: '달력(주간 - 가로형)' },
-      { value: 'photo', label: '전체 사진' },
+      { value: 'monthly', label: '월간스케줄' },
+      { value: 'weekly-vertical', label: '주간 - 세로형' },
+      { value: 'weekly-horizontal', label: '주간 - 가로형' },
       { value: 'plain', label: '기본(무지)' },
       { value: 'grid', label: '격자무늬' },
       { value: 'lined', label: '줄노트' },
       { value: 'dot', label: '도트' },
+      { value: 'photo', label: '전체 사진' },
       { value: 'margin', label: '여백/제외' }
     ];
 
@@ -749,12 +725,20 @@
       spreadIndex: 0,
       editingPage: null,
       memos: loadJSON(STORAGE_KEY),
-      patterns: loadJSON(PATTERN_KEY)
+      patterns: normalizePatterns(loadJSON(PATTERN_KEY))
     };
 
     function loadJSON(key) {
       try { return JSON.parse(localStorage.getItem(key) || '{}'); }
       catch { return {}; }
+    }
+
+    function normalizePatterns(raw) {
+      const next = {};
+      for (const [k, v] of Object.entries(raw || {})) {
+        next[k] = (v === 'monthly-left' || v === 'monthly-right') ? 'monthly' : v;
+      }
+      return next;
     }
 
     function saveMemos() {
@@ -785,16 +769,21 @@
         .replace(/"/g, '"');
     }
 
+    function getPatternValue(pageNum) {
+      const v = state.patterns[pageNum] || 'plain';
+      return (v === 'monthly-left' || v === 'monthly-right') ? 'monthly' : v;
+    }
+
     function buildPatternSelectHtml(pageNum) {
-      const current = state.patterns[pageNum] || 'plain';
+      const current = getPatternValue(pageNum);
       const opts = PATTERNS.map(p =>
         `<option value="${p.value}" ${p.value === current ? 'selected' : ''}>${p.label}</option>`
       ).join('');
       return `<select class="pattern-select" data-pattern-page="${pageNum}" aria-label="${pageNum}페이지 속지 선택">${opts}</select>`;
     }
 
-    function buildMonthlyHalfHtml(side) {
-      const cols = side === 'left'
+    function buildMonthlyHtml(isEvenLeft) {
+      const cols = isEvenLeft
         ? [
             { label: '✓', cls: 'chk', isChk: true },
             { label: '일', cls: 'sun' },
@@ -817,17 +806,20 @@
       return `<div class="mini-monthly-half" aria-hidden="true">${html}</div>`;
     }
 
-    function buildWeeklyVerticalHtml() {
-      const cols = [
-        { label: '✓', cls: 'chk' },
-        { label: '월', cls: '' },
-        { label: '화', cls: '' },
-        { label: '수', cls: '' },
-        { label: '목', cls: '' },
-        { label: '금', cls: '' },
-        { label: '토', cls: 'sat' },
-        { label: '일', cls: 'sun' }
-      ];
+    function buildWeeklyVerticalHtml(isEvenLeft) {
+      const cols = isEvenLeft
+        ? [
+            { label: '✓', cls: 'chk' },
+            { label: '월', cls: '' },
+            { label: '화', cls: '' },
+            { label: '수', cls: '' }
+          ]
+        : [
+            { label: '목', cls: '' },
+            { label: '금', cls: '' },
+            { label: '토', cls: 'sat' },
+            { label: '일', cls: 'sun' }
+          ];
       const html = cols.map(c => {
         const inner = c.cls === 'chk'
           ? '<span class="chk-box"></span>'.repeat(5)
@@ -837,19 +829,25 @@
       return `<div class="mini-weekly-v" aria-hidden="true">${html}</div>`;
     }
 
-    function buildWeeklyHorizontalHtml() {
-      const leftDays = [
-        { label: '월', cls: '' },
-        { label: '화', cls: '' },
-        { label: '수', cls: '' },
-        { label: '목', cls: '' }
-      ];
-      const rightDays = [
-        { label: '금', cls: '' },
-        { label: '토', cls: 'sat' },
-        { label: '일', cls: 'sun' },
-        { label: '체크리스트', cls: 'chk' }
-      ];
+    function buildWeeklyHorizontalHtml(isEvenLeft) {
+      const leftDays = isEvenLeft
+        ? [
+            { label: '월', cls: '' },
+            { label: '화', cls: '' }
+          ]
+        : [
+            { label: '금', cls: '' },
+            { label: '토', cls: 'sat' }
+          ];
+      const rightDays = isEvenLeft
+        ? [
+            { label: '수', cls: '' },
+            { label: '목', cls: '' }
+          ]
+        : [
+            { label: '일', cls: 'sun' },
+            { label: '체크리스트', cls: 'chk' }
+          ];
       const renderBox = d => `
         <div class="mini-wh-box ${d.cls}">
           <div class="mini-wh-label">${d.label}</div>
@@ -864,16 +862,16 @@
       `;
     }
 
-    function buildPatternVisualHtml(pat) {
-      if (pat === 'monthly-left') return buildMonthlyHalfHtml('left');
-      if (pat === 'monthly-right') return buildMonthlyHalfHtml('right');
-      if (pat === 'weekly-vertical') return buildWeeklyVerticalHtml();
-      if (pat === 'weekly-horizontal') return buildWeeklyHorizontalHtml();
+    function buildPatternVisualHtml(pat, pageNum) {
+      const isEvenLeft = pageNum % 2 === 0;
+      if (pat === 'monthly') return buildMonthlyHtml(isEvenLeft);
+      if (pat === 'weekly-vertical') return buildWeeklyVerticalHtml(isEvenLeft);
+      if (pat === 'weekly-horizontal') return buildWeeklyHorizontalHtml(isEvenLeft);
       return '';
     }
 
     function getPatternClass(pageNum) {
-      const p = state.patterns[pageNum] || 'plain';
+      const p = getPatternValue(pageNum);
       return p === 'plain' ? '' : `pattern-${p}`;
     }
 
@@ -959,7 +957,6 @@
         : data.signatures.filter(s => s.sigNum === state.sigFilter);
 
       renderCards(filteredSigs);
-      renderTable(filteredSigs);
       renderFlipbook(data);
       updateMemoBadge();
     }
@@ -967,7 +964,7 @@
     function createSlotElement(pageNum, sideLabel) {
       const isBlank = pageNum > state.totalPages;
       const memo = (state.memos[pageNum] || '').trim();
-      const pat = state.patterns[pageNum] || 'plain';
+      const pat = getPatternValue(pageNum);
       const hi = state.searchPage === pageNum;
 
       const div = document.createElement('div');
@@ -982,7 +979,7 @@
       div.innerHTML = `
         <div class="slot-top"><span>${sideLabel}</span><span>${isBlank ? '백지' : pageNum + 'p'}</span></div>
         <div class="slot-num">${isBlank ? '백지' : pageNum}</div>
-        ${buildPatternVisualHtml(pat)}
+        ${buildPatternVisualHtml(pat, pageNum)}
         ${memo ? `<div class="slot-memo">📝 ${escapeHtml(memo)}</div>` : `<div class="slot-empty-memo">메모 없음</div>`}
         ${buildPatternSelectHtml(pageNum)}
         <button type="button" class="memo-btn" data-page="${pageNum}">${memo ? '메모 편집' : '+ 메모'}</button>
@@ -1037,24 +1034,6 @@
       });
     }
 
-    function renderTable(sigs) {
-      const tbody = document.getElementById('tableBody');
-      tbody.innerHTML = '';
-      sigs.forEach(sig => {
-        sig.sheets.forEach(sh => {
-          const tr = document.createElement('tr');
-          const pages = [sh.frontLeft, sh.frontRight, sh.backLeft, sh.backRight];
-          tr.innerHTML = `<td>${sig.sigNum}대지</td><td>${sh.sheetNum}장</td>` + pages.map(p => {
-            const isBlank = p > state.totalPages;
-            const memo = (state.memos[p] || '').trim();
-            const hi = state.searchPage === p ? 'highlight' : '';
-            return `<td><div class="cell-box ${hi}"><strong>${isBlank ? '백지' : p + 'p'}</strong>${buildPatternSelectHtml(p)}<button type="button" class="memo-btn" data-page="${p}">${memo ? '메모 편집' : '+ 메모'}</button></div></td>`;
-          }).join('');
-          tbody.appendChild(tr);
-        });
-      });
-    }
-
     function buildSpreads(paddedTotal) {
       const spreads = [{ left: null, right: 1, label: '표지 (1p)' }];
       for (let p = 2; p <= paddedTotal; p += 2) {
@@ -1103,14 +1082,14 @@
       }
       const isBlank = pageNum > state.totalPages;
       const memo = (state.memos[pageNum] || '').trim();
-      const pat = state.patterns[pageNum] || 'plain';
+      const pat = getPatternValue(pageNum);
       const loc = locMap[pageNum];
 
       div.className = ['book-page', isBlank ? 'blank' : '', getPatternClass(pageNum)].filter(Boolean).join(' ');
       div.innerHTML = `
         <div class="book-page-top"><span>${sideLabel}</span><span>${loc ? `${loc.sigNum}대지 · ${loc.sheetNum}장 · ${loc.side}` : ''}</span></div>
         <div class="book-page-num">${isBlank ? '백지' : pageNum}</div>
-        ${buildPatternVisualHtml(pat)}
+        ${buildPatternVisualHtml(pat, pageNum)}
         <div style="display:flex; flex-direction:column; gap:8px;">
           ${memo ? `<div class="book-memo-box">📝 ${escapeHtml(memo)}</div>` : ''}
           ${buildPatternSelectHtml(pageNum)}
@@ -1191,7 +1170,6 @@
         state.view = btn.dataset.view;
         document.querySelectorAll('.segmented button').forEach(b => b.classList.toggle('active', b === btn));
         document.getElementById('cardsView').style.display = state.view === 'cards' ? '' : 'none';
-        document.getElementById('tableView').style.display = state.view === 'table' ? '' : 'none';
         document.getElementById('flipbookView').style.display = state.view === 'flipbook' ? '' : 'none';
       });
     });
