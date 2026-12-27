@@ -307,13 +307,15 @@
       );
     }
 
-    .pattern-calendar {
+    .pattern-calendar,
+    .pattern-weekly-vertical,
+    .pattern-weekly-horizontal {
       background-color: #fffefa;
     }
 
     /* 만년 달력 미니 그리드 */
     .mini-calendar {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border);
       border-radius: 6px;
       overflow: hidden;
@@ -331,9 +333,7 @@
       color: var(--muted);
     }
 
-    .mini-cal-head span {
-      padding: 2px 0;
-    }
+    .mini-cal-head span { padding: 2px 0; }
     .mini-cal-head span:first-child { color: #dc2626; }
     .mini-cal-head span:last-child { color: #2563eb; }
 
@@ -350,9 +350,120 @@
     .mini-cal-cell:nth-child(7n) { border-right: 0; }
     .mini-cal-cell:nth-last-child(-n+7) { border-bottom: 0; }
 
+    /* 주간 달력 - 세로형 (8칸: 7일 + 체크리스트 1칸) */
+    .mini-weekly-v {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .mini-wv-col {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #ede8df;
+    }
+    .mini-wv-col:last-child { border-right: 0; background: #faf8f5; }
+
+    .mini-wv-head {
+      font-size: 8px;
+      font-weight: 700;
+      text-align: center;
+      padding: 2px 0;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .mini-wv-col.sat .mini-wv-head { color: #2563eb; }
+    .mini-wv-col.sun .mini-wv-head { color: #dc2626; }
+    .mini-wv-col.chk .mini-wv-head { color: var(--accent); }
+
+    .mini-wv-body {
+      height: 76px;
+      background-image: linear-gradient(to bottom, rgba(108, 102, 95, 0.14) 1px, transparent 1px);
+      background-size: 100% 15px;
+      padding: 3px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* 주간 달력 - 가로형 (좌 4일 / 우 3일 + 체크리스트 1칸) */
+    .mini-weekly-h {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .mini-wh-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mini-wh-box {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 5px;
+      min-height: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mini-wh-box.chk { background: #faf8f5; }
+
+    .mini-wh-label {
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px dashed #e6e0d6;
+      padding-bottom: 1px;
+      line-height: 1.1;
+    }
+    .mini-wh-box.sat .mini-wh-label { color: #2563eb; }
+    .mini-wh-box.sun .mini-wh-label { color: #dc2626; }
+    .mini-wh-box.chk .mini-wh-label { color: var(--accent); }
+
+    .mini-wh-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-top: 2px;
+    }
+
+    .chk-row {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .chk-box {
+      width: 5px;
+      height: 5px;
+      border: 1px solid #9a938a;
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+    .chk-line {
+      height: 1px;
+      background: #e3ddd4;
+      flex: 1;
+    }
+
+    /* 책자 미리보기에서 주간/만년 달력 크게 표시 */
     .book-page .mini-cal-cell { height: 34px; }
     .book-page .mini-cal-head { font-size: 11px; }
     .book-page .mini-cal-head span { padding: 4px 0; }
+    .book-page .mini-wv-head { font-size: 10px; padding: 4px 0; }
+    .book-page .mini-wv-body { height: 185px; background-size: 100% 20px; padding: 5px 4px; gap: 8px; }
+    .book-page .mini-wh-box { min-height: 44px; padding: 5px 7px; }
+    .book-page .mini-wh-label { font-size: 10px; padding-bottom: 2px; }
+    .book-page .chk-box { width: 8px; height: 8px; }
 
     .slot-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
     .slot-num { font-size: 24px; font-weight: 800; text-align: center; line-height: 1.1; }
@@ -397,7 +508,7 @@
     th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: center; vertical-align: middle; }
     th { background: var(--surface-2); font-weight: 700; color: var(--muted); }
 
-    .cell-box { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 102px; }
+    .cell-box { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 116px; }
     .cell-box.highlight { outline: 2px solid var(--accent); border-radius: 8px; padding: 4px; background: var(--accent-soft); }
 
     .flipbook-wrap {
@@ -578,7 +689,7 @@
     <div class="modal">
       <h3 id="memoModalTitle" style="margin:0 0 6px;">페이지 메모</h3>
       <p id="memoModalMeta" style="margin:0 0 12px; font-size:12px; color:var(--muted);"></p>
-      <textarea id="memoTextarea" placeholder="예: 2027년 1월 달력, 전체 사진, 목차"></textarea>
+      <textarea id="memoTextarea" placeholder="예: 1월 1주차 주간 계획, 전체 사진, 목차"></textarea>
       <div class="modal-actions">
         <button class="btn danger" id="deleteMemoBtn">삭제</button>
         <div style="display:flex; gap:8px;">
@@ -613,6 +724,8 @@
       { value: 'lined', label: '줄노트' },
       { value: 'dot', label: '도트' },
       { value: 'calendar', label: '달력(만년)' },
+      { value: 'weekly-vertical', label: '달력(주간 - 세로형)' },
+      { value: 'weekly-horizontal', label: '달력(주간 - 가로형)' },
       { value: 'photo', label: '전체 사진' },
       { value: 'margin', label: '여백/제외' }
     ];
@@ -675,6 +788,60 @@
         .map(d => `<span>${d}</span>`).join('');
       const cells = '<div class="mini-cal-cell"></div>'.repeat(35);
       return `<div class="mini-calendar" aria-hidden="true"><div class="mini-cal-head">${days}</div><div class="mini-cal-grid">${cells}</div></div>`;
+    }
+
+    function buildWeeklyVerticalHtml() {
+      const cols = [
+        { label: '월', cls: '' },
+        { label: '화', cls: '' },
+        { label: '수', cls: '' },
+        { label: '목', cls: '' },
+        { label: '금', cls: '' },
+        { label: '토', cls: 'sat' },
+        { label: '일', cls: 'sun' },
+        { label: '✓', cls: 'chk' }
+      ];
+      const html = cols.map(c => {
+        const inner = c.cls === 'chk'
+          ? '<div class="chk-row"><span class="chk-box"></span><span class="chk-line"></span></div>'.repeat(5)
+          : '';
+        return `<div class="mini-wv-col ${c.cls}"><div class="mini-wv-head">${c.label}</div><div class="mini-wv-body">${inner}</div></div>`;
+      }).join('');
+      return `<div class="mini-weekly-v" aria-hidden="true">${html}</div>`;
+    }
+
+    function buildWeeklyHorizontalHtml() {
+      const leftDays = [
+        { label: '월', cls: '' },
+        { label: '화', cls: '' },
+        { label: '수', cls: '' },
+        { label: '목', cls: '' }
+      ];
+      const rightDays = [
+        { label: '금', cls: '' },
+        { label: '토', cls: 'sat' },
+        { label: '일', cls: 'sun' },
+        { label: '체크리스트', cls: 'chk' }
+      ];
+      const renderBox = d => `
+        <div class="mini-wh-box ${d.cls}">
+          <div class="mini-wh-label">${d.label}</div>
+          ${d.cls === 'chk' ? `<div class="mini-wh-lines">${'<div class="chk-row"><span class="chk-box"></span><span class="chk-line"></span></div>'.repeat(2)}</div>` : ''}
+        </div>
+      `;
+      return `
+        <div class="mini-weekly-h" aria-hidden="true">
+          <div class="mini-wh-col">${leftDays.map(renderBox).join('')}</div>
+          <div class="mini-wh-col">${rightDays.map(renderBox).join('')}</div>
+        </div>
+      `;
+    }
+
+    function buildPatternVisualHtml(pat) {
+      if (pat === 'calendar') return buildMiniCalendarHtml();
+      if (pat === 'weekly-vertical') return buildWeeklyVerticalHtml();
+      if (pat === 'weekly-horizontal') return buildWeeklyHorizontalHtml();
+      return '';
     }
 
     function getPatternClass(pageNum) {
@@ -787,7 +954,7 @@
       div.innerHTML = `
         <div class="slot-top"><span>${sideLabel}</span><span>${isBlank ? '백지' : pageNum + 'p'}</span></div>
         <div class="slot-num">${isBlank ? '백지' : pageNum}</div>
-        ${pat === 'calendar' ? buildMiniCalendarHtml() : ''}
+        ${buildPatternVisualHtml(pat)}
         ${memo ? `<div class="slot-memo">📝 ${escapeHtml(memo)}</div>` : `<div class="slot-empty-memo">메모 없음</div>`}
         ${buildPatternSelectHtml(pageNum)}
         <button type="button" class="memo-btn" data-page="${pageNum}">${memo ? '메모 편집' : '+ 메모'}</button>
@@ -915,7 +1082,7 @@
       div.innerHTML = `
         <div class="book-page-top"><span>${sideLabel}</span><span>${loc ? `${loc.sigNum}대지 · ${loc.sheetNum}장 · ${loc.side}` : ''}</span></div>
         <div class="book-page-num">${isBlank ? '백지' : pageNum}</div>
-        ${pat === 'calendar' ? buildMiniCalendarHtml() : ''}
+        ${buildPatternVisualHtml(pat)}
         <div style="display:flex; flex-direction:column; gap:8px;">
           ${memo ? `<div class="book-memo-box">📝 ${escapeHtml(memo)}</div>` : ''}
           ${buildPatternSelectHtml(pageNum)}
