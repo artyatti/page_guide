@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>책자 터잡기(Imposition) 페이지 가이드</title>
+  <title>💕아티아띠💕Book page Guide</title>
   <style>
     :root {
       --bg: #f6f4f0;
@@ -388,7 +388,7 @@
       <div class="controls-grid">
         <div class="field">
           <label for="totalPagesInput">전체 페이지 수 (최대 1,600)</label>
-          <input type="number" id="totalPagesInput" min="2" max="1600" step="1" value="192" />
+          <input type="number" id="totalPagesInput" min="2" max="1600" step="1" value="16" />
         </div>
         <div class="field">
           <label for="sigSizeSelect">대지 단위</label>
@@ -749,7 +749,7 @@
       const div = document.createElement('div');
       if (!pageNum) {
         div.className = 'book-page empty-cover';
-        div.textContent = sideLabel === '좌측' ? '앞표지 바깥' : '뒷표지 바깥';
+        div.textContent = sideLabel === '좌측' ? '앞표지 안쪽' : '뒷표지 안쪽';
         return div;
       }
       const isBlank = pageNum > state.totalPages;
