@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>책자 터잡기(Imposition) 페이지 가이드</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --surface-2: #faf8f5;
+      --text: #1f1d1a;
+      --muted: #6c665f;
+      --border: #e3ddd4;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --accent-border: #fdba74;
+      --blank-bg: #f3f1ed;
+      --blank-text: #9a938a;
+      --memo-bg: #fefce8;
+      --memo-border: #fde047;
+      --shadow: 0 8px 24px rgba(31, 29, 26, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 244, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--surface-2); border-color: #cfc7bc; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { background: #c2410c; }
+    .btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+
+    .badge-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    main { max-width: 1240px; margin: 0 auto; padding: 20px; }
+
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .view-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .segmented button.active { background: var(--accent); color: #fff; }
+
+    .summary-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #9a3412;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-result { font-size: 13px; font-weight: 600; color: var(--accent); }
+
+    .signatures { display: flex; flex-direction: column; gap: 24px; }
+
+    .sig-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .sig-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .sig-title { font-size: 17px; font-weight: 700; margin: 0; }
+    .sig-meta { font-size: 12px; color: var(--muted); }
+
+    .sheets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+
+    .sheet-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+    }
+
+    .sheet-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sheet-badge {
+      background: var(--text);
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .sides { display: flex; flex-direction: column; gap: 12px; }
+
+    .side-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .side-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .page-slot {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 150px;
+    }
+
+    .page-slot.blank { background: var(--blank-bg); color: var(--blank-text); border-style: dashed; }
+    .page-slot.has-memo { background: var(--memo-bg); border-color: var(--memo-border); }
+    .page-slot.highlight { outline: 3px solid var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+    .slot-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+    .slot-num { font-size: 26px; font-weight: 800; text-align: center; }
+    .slot-memo { font-size: 12px; color: #713f12; background: rgba(255,255,255,0.7); border-radius: 6px; padding: 6px 8px; word-break: break-word; }
+    .slot-empty-memo { font-size: 12px; color: var(--muted); text-align: center; }
+
+    .memo-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .memo-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: center; }
+    th { background: var(--surface-2); font-weight: 700; color: var(--muted); }
+
+    .cell-box { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 84px; }
+    .cell-box.highlight { outline: 2px solid var(--accent); border-radius: 8px; padding: 4px; background: var(--accent-soft); }
+
+    .flipbook-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .flipbook-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+
+    .spread-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 920px;
+      margin: 0 auto 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(31, 29, 26, 0.14);
+      position: relative;
+      background: #e9e4dc;
+      min-height: 380px;
+    }
+
+    .spread-stage::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: linear-gradient(to right, rgba(0,0,0,0.08), rgba(0,0,0,0.22), rgba(0,0,0,0.08));
+      pointer-events: none;
+    }
+
+    .book-page { padding: 22px; background: #fffefa; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .book-page.empty-cover { background: #ebe6dd; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; }
+    .book-page.blank { background: var(--blank-bg); color: var(--blank-text); }
+    .book-page-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .book-page-num { text-align: center; font-size: 44px; font-weight: 800; }
+    .book-memo-box { background: var(--memo-bg); border: 1px solid var(--memo-border); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #713f12; }
+
+    .slider-row { max-width: 920px; margin: 0 auto 14px; display: flex; align-items: center; gap: 12px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); }
+
+    .thumb-strip { max-width: 920px; margin: 0 auto; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
+    .thumb-btn { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-2); border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .thumb-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .overlay, .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(15, 14, 12, 0.45);
+      display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .drawer-overlay { justify-content: flex-end; padding: 0; }
+    .overlay.open, .drawer-overlay.open { display: flex; }
+
+    .modal { width: 100%; max-width: 440px; background: var(--surface); border-radius: var(--radius); padding: 20px; }
+    .modal textarea { width: 100%; min-height: 110px; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 14px; }
+    .modal-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; }
+
+    .drawer { width: 100%; max-width: 390px; background: var(--surface); height: 100%; padding: 20px; overflow-y: auto; }
+    .memo-item { border: 1px solid var(--memo-border); background: var(--memo-bg); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; cursor: pointer; }
+
+    @media (max-width: 720px) {
+      .spread-stage { grid-template-columns: 1fr; min-height: auto; }
+      .spread-stage::after { display: none; }
+    }
+
+    @media print {
+      header, .controls-card, .view-bar, .banner, .flipbook-top, .slider-row, .thumb-strip, .memo-btn, .no-print { display: none !important; }
+      body { background: #fff; }
+      .sig-box, .sheet-card, .table-wrap { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>책자 터잡기(Imposition) 페이지 가이드</h1>
+        <p>좌철 · 최대 1,600p · 대지 자동 계산 · 페이지별 레이아웃 메모 · 책자 넘겨보기</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="openMemoDrawerBtn">메모 관리 <span class="badge-count" id="memoCountBadge">0</span></button>
+        <button class="btn" id="printBtn">인쇄하기</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls-card">
+      <div class="controls-grid">
+        <div class="field">
+          <label for="totalPagesInput">전체 페이지 수 (최대 1,600)</label>
+          <input type="number" id="totalPagesInput" min="2" max="1600" step="1" value="192" />
+        </div>
+        <div class="field">
+          <label for="sigSizeSelect">대지 단위</label>
+          <select id="sigSizeSelect">
+            <option value="16" selected>16페이지 (종이 4장)</option>
+            <option value="8">8페이지 (종이 2장)</option>
+            <option value="12">12페이지 (종이 3장)</option>
+            <option value="24">24페이지 (종이 6장)</option>
+            <option value="32">32페이지 (종이 8장)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sigFilterSelect">대지 필터</label>
+          <select id="sigFilterSelect">
+            <option value="0" selected>전체 대지</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="searchPageInput">페이지 위치 찾기</label>
+          <input type="number" id="searchPageInput" min="1" max="1600" placeholder="예: 13" />
+        </div>
+      </div>
+    </section>
+
+    <div class="view-bar">
+      <div class="segmented" role="tablist">
+        <button type="button" class="active" data-view="cards">카드형(펼침면)</button>
+        <button type="button" data-view="table">표형</button>
+        <button type="button" data-view="flipbook">책자 미리보기</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <span class="summary-pill" id="summaryPill"></span>
+        <span class="search-result" id="searchResultText"></span>
+      </div>
+    </div>
+
+    <div class="banner" id="blankBanner" style="display:none;"></div>
+
+    <section id="cardsView" class="signatures"></section>
+
+    <section id="tableView" class="table-wrap" style="display:none;">
+      <table>
+        <thead>
+          <tr>
+            <th>대지</th>
+            <th>종이</th>
+            <th>앞면 좌</th>
+            <th>앞면 우</th>
+            <th>뒷면 좌</th>
+            <th>뒷면 우</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <section id="flipbookView" class="flipbook-wrap" style="display:none;">
+      <div class="flipbook-top">
+        <div>
+          <strong id="spreadLabel">1 / 1 펼침</strong>
+          <span class="sig-meta" id="spreadPagesText" style="margin-left:8px;"></span>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px;">
+          <button class="btn" id="prevSpreadBtn">← 이전 펼침</button>
+          <button class="btn primary" id="nextSpreadBtn">다음 펼침 →</button>
+        </div>
+      </div>
+      <div class="spread-stage" id="spreadStage"></div>
+      <div class="slider-row">
+        <span class="sig-meta">1p</span>
+        <input type="range" id="spreadSlider" min="0" max="0" value="0" />
+        <span class="sig-meta" id="sliderMaxLabel">끝</span>
+      </div>
+      <div class="thumb-strip" id="thumbStrip"></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="memoModalOverlay">
+    <div class="modal">
+      <h3 id="memoModalTitle" style="margin:0 0 6px;">페이지 메모</h3>
+      <p id="memoModalMeta" style="margin:0 0 12px; font-size:12px; color:var(--muted);"></p>
+      <textarea id="memoTextarea" placeholder="예: 전체 사진으로, 목차, 표지 시안"></textarea>
+      <div class="modal-actions">
+        <button class="btn danger" id="deleteMemoBtn">삭제</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="cancelMemoBtn">취소</button>
+          <button class="btn primary" id="saveMemoBtn">저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="memoDrawerOverlay">
+    <div class="drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0;">저장된 페이지 메모</h3>
+        <button class="btn" id="closeMemoDrawerBtn">닫기</button>
+      </div>
+      <div id="memoListContainer"></div>
+      <div style="margin-top:16px; text-align:right;">
+        <button class="btn danger" id="clearAllMemosBtn">전체 메모 삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'booklet_imposition_memos_v1';
+    const MAX_PAGES = 1600;
+
+    const state = {
+      totalPages: 192,
+      sigSize: 16,
+      sigFilter: 0,
+      view: 'cards',
+      searchPage: null,
+      spreadIndex: 0,
+      editingPage: null,
+      memos: loadMemos()
+    };
+
+    function clampPages(v) {
+      const n = parseInt(v, 10);
+      if (Number.isNaN(n)) return 16;
+      return Math.min(MAX_PAGES, Math.max(2, n));
+    }
+
+    function loadMemos() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+
+    function saveMemos() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.memos));
+      updateMemoBadge();
+    }
+
+    function updateMemoBadge() {
+      const count = Object.values(state.memos).filter(v => v && v.trim()).length;
+      document.getElementById('memoCountBadge').textContent = count;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
+    function computeImposition(totalPages, sigSize) {
+      const numSigs = Math.max(1, Math.ceil(totalPages / sigSize));
+      const paddedTotal = numSigs * sigSize;
+      const blankCount = Math.max(0, paddedTotal - totalPages);
+      const pageLocationMap = {};
+      const signatures = [];
+
+      for (let s = 0; s < numSigs; s++) {
+        const offset = s * sigSize;
+        const sheetsCount = sigSize / 4;
+        const sheets = [];
+
+        for (let i = 0; i < sheetsCount; i++) {
+          const frontLeft = offset + sigSize - 2 * i;
+          const frontRight = offset + 1 + 2 * i;
+          const backLeft = offset + 2 + 2 * i;
+          const backRight = offset + sigSize - 1 - 2 * i;
+          sheets.push({ sheetNum: i + 1, frontLeft, frontRight, backLeft, backRight });
+
+          for (const [p, side] of [
+            [frontLeft, '앞면 좌'],
+            [frontRight, '앞면 우'],
+            [backLeft, '뒷면 좌'],
+            [backRight, '뒷면 우']
+          ]) {
+            pageLocationMap[p] = { sigNum: s + 1, sheetNum: i + 1, side, isBlank: p > totalPages };
+          }
+        }
+
+        signatures.push({
+          sigNum: s + 1,
+          startPage: offset + 1,
+          endPage: offset + sigSize,
+          sheets
+        });
+      }
+
+      return { signatures, numSigs, paddedTotal, blankCount, pageLocationMap };
+    }
+
+    function syncSigFilterOptions(numSigs) {
+      const sel = document.getElementById('sigFilterSelect');
+      const prev = state.sigFilter > numSigs ? 0 : state.sigFilter;
+      state.sigFilter = prev;
+      sel.innerHTML = '<option value="0">전체 대지</option>';
+      for (let i = 1; i <= numSigs; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = `${i}대지`;
+        if (i === prev) opt.selected = true;
+        sel.appendChild(opt);
+      }
+    }
+
+    function renderAll() {
+      const data = computeImposition(state.totalPages, state.sigSize);
+      syncSigFilterOptions(data.numSigs);
+
+      document.getElementById('summaryPill').textContent =
+        `입력 ${state.totalPages}p · 총 ${data.paddedTotal}p (${data.numSigs}묶음 · ${state.sigSize}p 대지)`;
+
+      const banner = document.getElementById('blankBanner');
+      if (data.blankCount > 0) {
+        banner.style.display = 'flex';
+        banner.innerHTML = `<span><strong>백지 안내:</strong> ${data.blankCount}페이지 빈 페이지 자동 추가</span><span>${state.totalPages + 1}p ~ ${data.paddedTotal}p</span>`;
+      } else {
+        banner.style.display = 'none';
+      }
+
+      const searchEl = document.getElementById('searchResultText');
+      if (state.searchPage && data.pageLocationMap[state.searchPage]) {
+        const loc = data.pageLocationMap[state.searchPage];
+        searchEl.textContent = `${state.searchPage}p → ${loc.sigNum}대지 · ${loc.sheetNum}장 · ${loc.side}`;
+      } else {
+        searchEl.textContent = '';
+      }
+
+      const filteredSigs = state.sigFilter === 0
+        ? data.signatures
+        : data.signatures.filter(s => s.sigNum === state.sigFilter);
+
+      renderCards(filteredSigs);
+      renderTable(filteredSigs);
+      renderFlipbook(data);
+      updateMemoBadge();
+    }
+
+    function createSlotElement(pageNum, sideLabel) {
+      const isBlank = pageNum > state.totalPages;
+      const memo = (state.memos[pageNum] || '').trim();
+      const hi = state.searchPage === pageNum;
+
+      const div = document.createElement('div');
+      div.className = ['page-slot', isBlank ? 'blank' : '', memo ? 'has-memo' : '', hi ? 'highlight' : ''].filter(Boolean).join(' ');
+      div.innerHTML = `
+        <div class="slot-top"><span>${sideLabel}</span><span>${isBlank ? '백지' : pageNum + 'p'}</span></div>
+        <div class="slot-num">${isBlank ? '백지' : pageNum}</div>
+        ${memo ? `<div class="slot-memo">📝 ${escapeHtml(memo)}</div>` : `<div class="slot-empty-memo">메모 없음</div>`}
+        <button type="button" class="memo-btn" data-page="${pageNum}">${memo ? '메모 편집' : '+ 메모'}</button>
+      `;
+      return div;
+    }
+
+    function renderCards(sigs) {
+      const container = document.getElementById('cardsView');
+      container.innerHTML = '';
+
+      sigs.forEach(sig => {
+        const box = document.createElement('div');
+        box.className = 'sig-box';
+        box.innerHTML = `
+          <div class="sig-header">
+            <h2 class="sig-title">${sig.sigNum}대지</h2>
+            <span class="sig-meta">범위 ${sig.startPage}p ~ ${sig.endPage}p · 종이 ${sig.sheets.length}장</span>
+          </div>
+          <div class="sheets-grid"></div>
+        `;
+        const grid = box.querySelector('.sheets-grid');
+
+        sig.sheets.forEach(sh => {
+          const card = document.createElement('div');
+          card.className = 'sheet-card';
+          card.innerHTML = `
+            <div class="sheet-label">
+              <span><span class="sheet-badge">종이 ${sh.sheetNum}장</span> 반 접기 펼침 가이드</span>
+            </div>
+            <div class="sides">
+              <div class="side-box">
+                <div class="side-title"><span>앞면 (Front)</span><span>좌 · 우</span></div>
+                <div class="pair" data-side="front"></div>
+              </div>
+              <div class="side-box">
+                <div class="side-title"><span>뒷면 (Back)</span><span>좌 · 우</span></div>
+                <div class="pair" data-side="back"></div>
+              </div>
+            </div>
+          `;
+          const front = card.querySelector('[data-side="front"]');
+          const back = card.querySelector('[data-side="back"]');
+          front.appendChild(createSlotElement(sh.frontLeft, '좌'));
+          front.appendChild(createSlotElement(sh.frontRight, '우'));
+          back.appendChild(createSlotElement(sh.backLeft, '좌'));
+          back.appendChild(createSlotElement(sh.backRight, '우'));
+          grid.appendChild(card);
+        });
+
+        container.appendChild(box);
+      });
+    }
+
+    function renderTable(sigs) {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+      sigs.forEach(sig => {
+        sig.sheets.forEach(sh => {
+          const tr = document.createElement('tr');
+          const pages = [sh.frontLeft, sh.frontRight, sh.backLeft, sh.backRight];
+          tr.innerHTML = `<td>${sig.sigNum}대지</td><td>${sh.sheetNum}장</td>` + pages.map(p => {
+            const isBlank = p > state.totalPages;
+            const memo = (state.memos[p] || '').trim();
+            const hi = state.searchPage === p ? 'highlight' : '';
+            return `<td><div class="cell-box ${hi}"><strong>${isBlank ? '백지' : p + 'p'}</strong><button type="button" class="memo-btn" data-page="${p}">${memo ? '메모 편집' : '+ 메모'}</button></div></td>`;
+          }).join('');
+          tbody.appendChild(tr);
+        });
+      });
+    }
+
+    function buildSpreads(paddedTotal) {
+      const spreads = [{ left: null, right: 1, label: '표지 (1p)' }];
+      for (let p = 2; p <= paddedTotal; p += 2) {
+        const right = p + 1 <= paddedTotal ? p + 1 : null;
+        spreads.push({ left: p, right, label: right ? `${p}p–${right}p` : `${p}p` });
+      }
+      return spreads;
+    }
+
+    function renderFlipbook(data) {
+      const spreads = buildSpreads(data.paddedTotal);
+      state.spreadIndex = Math.min(Math.max(0, state.spreadIndex), spreads.length - 1);
+      const current = spreads[state.spreadIndex];
+
+      document.getElementById('spreadLabel').textContent = `${state.spreadIndex + 1} / ${spreads.length} 펼침`;
+      document.getElementById('spreadPagesText').textContent = current.label;
+
+      const stage = document.getElementById('spreadStage');
+      stage.innerHTML = '';
+      stage.appendChild(createBookPage(current.left, '좌측', data.pageLocationMap));
+      stage.appendChild(createBookPage(current.right, '우측', data.pageLocationMap));
+
+      const slider = document.getElementById('spreadSlider');
+      slider.max = spreads.length - 1;
+      slider.value = state.spreadIndex;
+      document.getElementById('sliderMaxLabel').textContent = `${spreads.length}펼침`;
+
+      const strip = document.getElementById('thumbStrip');
+      strip.innerHTML = '';
+      spreads.forEach((sp, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `thumb-btn ${idx === state.spreadIndex ? 'active' : ''}`;
+        btn.textContent = sp.label;
+        btn.addEventListener('click', () => { state.spreadIndex = idx; renderFlipbook(data); });
+        strip.appendChild(btn);
+      });
+    }
+
+    function createBookPage(pageNum, sideLabel, locMap) {
+      const div = document.createElement('div');
+      if (!pageNum) {
+        div.className = 'book-page empty-cover';
+        div.textContent = sideLabel === '좌측' ? '앞표지 바깥' : '뒷표지 바깥';
+        return div;
+      }
+      const isBlank = pageNum > state.totalPages;
+      const memo = (state.memos[pageNum] || '').trim();
+      const loc = locMap[pageNum];
+      div.className = `book-page ${isBlank ? 'blank' : ''}`;
+      div.innerHTML = `
+        <div class="book-page-top"><span>${sideLabel}</span><span>${loc ? `${loc.sigNum}대지 · ${loc.sheetNum}장 · ${loc.side}` : ''}</span></div>
+        <div class="book-page-num">${isBlank ? '백지' : pageNum}</div>
+        <div>
+          ${memo ? `<div class="book-memo-box" style="margin-bottom:8px;">📝 ${escapeHtml(memo)}</div>` : ''}
+          <button type="button" class="memo-btn" data-page="${pageNum}">${memo ? '메모 편집' : '+ 메모'}</button>
+        </div>
+      `;
+      return div;
+    }
+
+    function openMemoModal(pageNum) {
+      state.editingPage = pageNum;
+      const data = computeImposition(state.totalPages, state.sigSize);
+      const loc = data.pageLocationMap[pageNum];
+      document.getElementById('memoModalTitle').textContent = `${pageNum > state.totalPages ? '백지 (' + pageNum + 'p)' : pageNum + '페이지'} 메모`;
+      document.getElementById('memoModalMeta').textContent = loc ? `${loc.sigNum}대지 · ${loc.sheetNum}장 · ${loc.side}` : '';
+      document.getElementById('memoTextarea').value = state.memos[pageNum] || '';
+      document.getElementById('memoModalOverlay').classList.add('open');
+    }
+
+    function closeMemoModal() {
+      state.editingPage = null;
+      document.getElementById('memoModalOverlay').classList.remove('open');
+    }
+
+    function renderMemoDrawer() {
+      const container = document.getElementById('memoListContainer');
+      const entries = Object.entries(state.memos).filter(([, t]) => t && t.trim()).sort((a, b) => Number(a[0]) - Number(b[0]));
+      if (!entries.length) {
+        container.innerHTML = '<p class="sig-meta">저장된 메모가 없습니다.</p>';
+        return;
+      }
+      container.innerHTML = entries.map(([p, t]) => `
+        <div class="memo-item" data-page="${p}">
+          <div style="font-size:12px; font-weight:700; color:#713f12;">${Number(p) > state.totalPages ? '백지 (' + p + 'p)' : p + '페이지'}</div>
+          <div style="font-size:13px; color:#422006;">${escapeHtml(t)}</div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-page]');
+      if (!btn) return;
+      if (btn.classList.contains('memo-item')) document.getElementById('memoDrawerOverlay').classList.remove('open');
+      openMemoModal(Number(btn.dataset.page));
+    });
+
+    document.getElementById('totalPagesInput').addEventListener('input', e => {
+      state.totalPages = clampPages(e.target.value);
+      renderAll();
+    });
+    document.getElementById('sigSizeSelect').addEventListener('change', e => {
+      state.sigSize = Number(e.target.value) || 16;
+      renderAll();
+    });
+    document.getElementById('sigFilterSelect').addEventListener('change', e => {
+      state.sigFilter = Number(e.target.value) || 0;
+      renderAll();
+    });
+    document.getElementById('searchPageInput').addEventListener('input', e => {
+      const v = parseInt(e.target.value, 10);
+      state.searchPage = Number.isNaN(v) ? null : v;
+      renderAll();
+    });
+
+    document.querySelectorAll('.segmented button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        document.querySelectorAll('.segmented button').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('cardsView').style.display = state.view === 'cards' ? '' : 'none';
+        document.getElementById('tableView').style.display = state.view === 'table' ? '' : 'none';
+        document.getElementById('flipbookView').style.display = state.view === 'flipbook' ? '' : 'none';
+      });
+    });
+
+    document.getElementById('prevSpreadBtn').addEventListener('click', () => { state.spreadIndex--; renderFlipbook(computeImposition(state.totalPages, state.sigSize)); });
+    document.getElementById('nextSpreadBtn').addEventListener('click', () => { state.spreadIndex++; renderFlipbook(computeImposition(state.totalPages, state.sigSize)); });
+    document.getElementById('spreadSlider').addEventListener('input', e => { state.spreadIndex = Number(e.target.value) || 0; renderFlipbook(computeImposition(state.totalPages, state.sigSize)); });
+
+    document.getElementById('saveMemoBtn').addEventListener('click', () => {
+      if (state.editingPage === null) return;
+      const val = document.getElementById('memoTextarea').value.trim();
+      if (val) state.memos[state.editingPage] = val;
+      else delete state.memos[state.editingPage];
+      saveMemos(); closeMemoModal(); renderAll(); renderMemoDrawer();
+    });
+    document.getElementById('deleteMemoBtn').addEventListener('click', () => {
+      if (state.editingPage === null) return;
+      delete state.memos[state.editingPage];
+      saveMemos(); closeMemoModal(); renderAll(); renderMemoDrawer();
+    });
+    document.getElementById('cancelMemoBtn').addEventListener('click', closeMemoModal);
+    document.getElementById('openMemoDrawerBtn').addEventListener('click', () => { renderMemoDrawer(); document.getElementById('memoDrawerOverlay').classList.add('open'); });
+    document.getElementById('closeMemoDrawerBtn').addEventListener('click', () => document.getElementById('memoDrawerOverlay').classList.remove('open'));
+    document.getElementById('clearAllMemosBtn').addEventListener('click', () => { state.memos = {}; saveMemos(); renderMemoDrawer(); renderAll(); });
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    renderAll();
+  </script>
+</body>
+</html>
