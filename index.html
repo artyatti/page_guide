@@ -623,9 +623,13 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      header, .controls-card, .view-bar, .banner, .flipbook-top, .slider-row, .thumb-strip, .memo-btn, .pattern-select, .no-print { display: none !important; }
+      header, .controls-card, .view-bar, .banner, #flipbookView, .flipbook-top, .slider-row, .thumb-strip, .memo-btn, .pattern-select, .no-print { display: none !important; }
+      #cardsView { display: block !important; }
       body { background: #fff; }
-      .sig-box, .sheet-card { box-shadow: none; break-inside: avoid; }
+      main { max-width: none; padding: 0; }
+      .sig-box { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+      .sheet-card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+      .sheets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     }
   </style>
 </head>
@@ -766,6 +770,8 @@
       memos: loadJSON(STORAGE_KEY),
       patterns: normalizePatterns(loadJSON(PATTERN_KEY))
     };
+
+    let viewBeforePrint = null;
 
     function loadJSON(key) {
       try { return JSON.parse(localStorage.getItem(key) || '{}'); }
@@ -1180,6 +1186,21 @@
       document.getElementById('cardsView').style.display = state.view === 'cards' ? '' : 'none';
     }
 
+    function preparePrintCardsView() {
+      if (viewBeforePrint === null) {
+        viewBeforePrint = state.view;
+      }
+      state.view = 'cards';
+      syncViewButtons();
+    }
+
+    function restoreViewAfterPrint() {
+      if (viewBeforePrint === null) return;
+      state.view = viewBeforePrint;
+      viewBeforePrint = null;
+      syncViewButtons();
+    }
+
     document.addEventListener('change', e => {
       const sel = e.target.closest('[data-pattern-page]');
       if (!sel) return;
@@ -1257,7 +1278,13 @@
     document.getElementById('openMemoDrawerBtn').addEventListener('click', () => { renderMemoDrawer(); document.getElementById('memoDrawerOverlay').classList.add('open'); });
     document.getElementById('closeMemoDrawerBtn').addEventListener('click', () => document.getElementById('memoDrawerOverlay').classList.remove('open'));
     document.getElementById('clearAllMemosBtn').addEventListener('click', () => { state.memos = {}; saveMemos(); renderMemoDrawer(); renderAll(); });
-    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    window.addEventListener('beforeprint', preparePrintCardsView);
+    window.addEventListener('afterprint', restoreViewAfterPrint);
+    document.getElementById('printBtn').addEventListener('click', () => {
+      preparePrintCardsView();
+      window.print();
+    });
 
     syncViewButtons();
     renderAll();
