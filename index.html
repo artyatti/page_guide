@@ -250,27 +250,131 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
-      background: #fff;
+      background-color: #fff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      min-height: 150px;
+      min-height: 185px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .page-slot.blank { background: var(--blank-bg); color: var(--blank-text); border-style: dashed; }
-    .page-slot.has-memo { background: var(--memo-bg); border-color: var(--memo-border); }
-    .page-slot.highlight { outline: 3px solid var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+    .page-slot.blank { background-color: var(--blank-bg); color: var(--blank-text); border-style: dashed; }
+    .page-slot.has-memo { border-color: var(--memo-border); }
+    .page-slot.highlight { outline: 3px solid var(--accent); border-color: var(--accent); }
+
+    /* 속지 패턴 배경 */
+    .pattern-grid {
+      background-color: #fffefa;
+      background-image:
+        linear-gradient(to right, rgba(108, 102, 95, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(108, 102, 95, 0.16) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .pattern-lined {
+      background-color: #fffefa;
+      background-image: linear-gradient(to bottom, rgba(108, 102, 95, 0.22) 1px, transparent 1px);
+      background-size: 100% 20px;
+    }
+
+    .pattern-dot {
+      background-color: #fffefa;
+      background-image: radial-gradient(rgba(108, 102, 95, 0.35) 1.1px, transparent 1.1px);
+      background-size: 14px 14px;
+    }
+
+    .pattern-photo {
+      background-color: #ede9e3;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(31, 29, 26, 0.05),
+        rgba(31, 29, 26, 0.05) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+
+    .pattern-margin {
+      background-color: #f3f1ed;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(154, 147, 138, 0.14),
+        rgba(154, 147, 138, 0.14) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    .pattern-calendar {
+      background-color: #fffefa;
+    }
+
+    /* 만년 달력 미니 그리드 */
+    .mini-calendar {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .mini-cal-head {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .mini-cal-head span {
+      padding: 2px 0;
+    }
+    .mini-cal-head span:first-child { color: #dc2626; }
+    .mini-cal-head span:last-child { color: #2563eb; }
+
+    .mini-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+
+    .mini-cal-cell {
+      height: 16px;
+      border-right: 1px solid #ede8df;
+      border-bottom: 1px solid #ede8df;
+    }
+    .mini-cal-cell:nth-child(7n) { border-right: 0; }
+    .mini-cal-cell:nth-last-child(-n+7) { border-bottom: 0; }
+
+    .book-page .mini-cal-cell { height: 34px; }
+    .book-page .mini-cal-head { font-size: 11px; }
+    .book-page .mini-cal-head span { padding: 4px 0; }
 
     .slot-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
-    .slot-num { font-size: 26px; font-weight: 800; text-align: center; }
-    .slot-memo { font-size: 12px; color: #713f12; background: rgba(255,255,255,0.7); border-radius: 6px; padding: 6px 8px; word-break: break-word; }
-    .slot-empty-memo { font-size: 12px; color: var(--muted); text-align: center; }
+    .slot-num { font-size: 24px; font-weight: 800; text-align: center; line-height: 1.1; }
+    .slot-memo { font-size: 11px; color: #713f12; background: rgba(254, 252, 232, 0.92); border: 1px solid var(--memo-border); border-radius: 6px; padding: 5px 7px; word-break: break-word; }
+    .slot-empty-memo { font-size: 11px; color: var(--muted); text-align: center; }
+
+    .pattern-select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
     .memo-btn {
       width: 100%;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--text);
       border-radius: 8px;
       padding: 6px 8px;
@@ -290,10 +394,10 @@
     }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: center; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: center; vertical-align: middle; }
     th { background: var(--surface-2); font-weight: 700; color: var(--muted); }
 
-    .cell-box { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 84px; }
+    .cell-box { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; min-width: 102px; }
     .cell-box.highlight { outline: 2px solid var(--accent); border-radius: 8px; padding: 4px; background: var(--accent-soft); }
 
     .flipbook-wrap {
@@ -316,7 +420,7 @@
       box-shadow: 0 18px 40px rgba(31, 29, 26, 0.14);
       position: relative;
       background: #e9e4dc;
-      min-height: 380px;
+      min-height: 410px;
     }
 
     .spread-stage::after {
@@ -329,12 +433,12 @@
       pointer-events: none;
     }
 
-    .book-page { padding: 22px; background: #fffefa; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .book-page { padding: 22px; background-color: #fffefa; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .book-page.empty-cover { background: #ebe6dd; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; }
-    .book-page.blank { background: var(--blank-bg); color: var(--blank-text); }
+    .book-page.blank { background-color: var(--blank-bg); color: var(--blank-text); }
     .book-page-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
-    .book-page-num { text-align: center; font-size: 44px; font-weight: 800; }
-    .book-memo-box { background: var(--memo-bg); border: 1px solid var(--memo-border); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #713f12; }
+    .book-page-num { text-align: center; font-size: 38px; font-weight: 800; line-height: 1.1; }
+    .book-memo-box { background: rgba(254, 252, 232, 0.94); border: 1px solid var(--memo-border); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #713f12; }
 
     .slider-row { max-width: 920px; margin: 0 auto 14px; display: flex; align-items: center; gap: 12px; }
     .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); }
@@ -363,7 +467,11 @@
     }
 
     @media print {
-      header, .controls-card, .view-bar, .banner, .flipbook-top, .slider-row, .thumb-strip, .memo-btn, .no-print { display: none !important; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header, .controls-card, .view-bar, .banner, .flipbook-top, .slider-row, .thumb-strip, .memo-btn, .pattern-select, .no-print { display: none !important; }
       body { background: #fff; }
       .sig-box, .sheet-card, .table-wrap { box-shadow: none; break-inside: avoid; }
     }
@@ -470,7 +578,7 @@
     <div class="modal">
       <h3 id="memoModalTitle" style="margin:0 0 6px;">페이지 메모</h3>
       <p id="memoModalMeta" style="margin:0 0 12px; font-size:12px; color:var(--muted);"></p>
-      <textarea id="memoTextarea" placeholder="예: 전체 사진으로, 목차, 표지 시안"></textarea>
+      <textarea id="memoTextarea" placeholder="예: 2027년 1월 달력, 전체 사진, 목차"></textarea>
       <div class="modal-actions">
         <button class="btn danger" id="deleteMemoBtn">삭제</button>
         <div style="display:flex; gap:8px;">
@@ -496,7 +604,18 @@
 
   <script>
     const STORAGE_KEY = 'booklet_imposition_memos_v1';
+    const PATTERN_KEY = 'booklet_imposition_patterns_v1';
     const MAX_PAGES = 1600;
+
+    const PATTERNS = [
+      { value: 'plain', label: '기본(무지)' },
+      { value: 'grid', label: '격자무늬' },
+      { value: 'lined', label: '줄노트' },
+      { value: 'dot', label: '도트' },
+      { value: 'calendar', label: '달력(만년)' },
+      { value: 'photo', label: '전체 사진' },
+      { value: 'margin', label: '여백/제외' }
+    ];
 
     const state = {
       totalPages: 192,
@@ -506,23 +625,28 @@
       searchPage: null,
       spreadIndex: 0,
       editingPage: null,
-      memos: loadMemos()
+      memos: loadJSON(STORAGE_KEY),
+      patterns: loadJSON(PATTERN_KEY)
     };
 
-    function clampPages(v) {
-      const n = parseInt(v, 10);
-      if (Number.isNaN(n)) return 16;
-      return Math.min(MAX_PAGES, Math.max(2, n));
-    }
-
-    function loadMemos() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    function loadJSON(key) {
+      try { return JSON.parse(localStorage.getItem(key) || '{}'); }
       catch { return {}; }
     }
 
     function saveMemos() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.memos));
       updateMemoBadge();
+    }
+
+    function savePatterns() {
+      localStorage.setItem(PATTERN_KEY, JSON.stringify(state.patterns));
+    }
+
+    function clampPages(v) {
+      const n = parseInt(v, 10);
+      if (Number.isNaN(n)) return 16;
+      return Math.min(MAX_PAGES, Math.max(2, n));
     }
 
     function updateMemoBadge() {
@@ -536,6 +660,26 @@
         .replace(/</g, '<')
         .replace(/>/g, '>')
         .replace(/"/g, '"');
+    }
+
+    function buildPatternSelectHtml(pageNum) {
+      const current = state.patterns[pageNum] || 'plain';
+      const opts = PATTERNS.map(p =>
+        `<option value="${p.value}" ${p.value === current ? 'selected' : ''}>${p.label}</option>`
+      ).join('');
+      return `<select class="pattern-select" data-pattern-page="${pageNum}" aria-label="${pageNum}페이지 속지 선택">${opts}</select>`;
+    }
+
+    function buildMiniCalendarHtml() {
+      const days = ['일', '월', '화', '수', '목', '금', '토']
+        .map(d => `<span>${d}</span>`).join('');
+      const cells = '<div class="mini-cal-cell"></div>'.repeat(35);
+      return `<div class="mini-calendar" aria-hidden="true"><div class="mini-cal-head">${days}</div><div class="mini-cal-grid">${cells}</div></div>`;
+    }
+
+    function getPatternClass(pageNum) {
+      const p = state.patterns[pageNum] || 'plain';
+      return p === 'plain' ? '' : `pattern-${p}`;
     }
 
     function computeImposition(totalPages, sigSize) {
@@ -628,14 +772,24 @@
     function createSlotElement(pageNum, sideLabel) {
       const isBlank = pageNum > state.totalPages;
       const memo = (state.memos[pageNum] || '').trim();
+      const pat = state.patterns[pageNum] || 'plain';
       const hi = state.searchPage === pageNum;
 
       const div = document.createElement('div');
-      div.className = ['page-slot', isBlank ? 'blank' : '', memo ? 'has-memo' : '', hi ? 'highlight' : ''].filter(Boolean).join(' ');
+      div.className = [
+        'page-slot',
+        isBlank ? 'blank' : '',
+        memo ? 'has-memo' : '',
+        hi ? 'highlight' : '',
+        getPatternClass(pageNum)
+      ].filter(Boolean).join(' ');
+
       div.innerHTML = `
         <div class="slot-top"><span>${sideLabel}</span><span>${isBlank ? '백지' : pageNum + 'p'}</span></div>
         <div class="slot-num">${isBlank ? '백지' : pageNum}</div>
+        ${pat === 'calendar' ? buildMiniCalendarHtml() : ''}
         ${memo ? `<div class="slot-memo">📝 ${escapeHtml(memo)}</div>` : `<div class="slot-empty-memo">메모 없음</div>`}
+        ${buildPatternSelectHtml(pageNum)}
         <button type="button" class="memo-btn" data-page="${pageNum}">${memo ? '메모 편집' : '+ 메모'}</button>
       `;
       return div;
@@ -699,7 +853,7 @@
             const isBlank = p > state.totalPages;
             const memo = (state.memos[p] || '').trim();
             const hi = state.searchPage === p ? 'highlight' : '';
-            return `<td><div class="cell-box ${hi}"><strong>${isBlank ? '백지' : p + 'p'}</strong><button type="button" class="memo-btn" data-page="${p}">${memo ? '메모 편집' : '+ 메모'}</button></div></td>`;
+            return `<td><div class="cell-box ${hi}"><strong>${isBlank ? '백지' : p + 'p'}</strong>${buildPatternSelectHtml(p)}<button type="button" class="memo-btn" data-page="${p}">${memo ? '메모 편집' : '+ 메모'}</button></div></td>`;
           }).join('');
           tbody.appendChild(tr);
         });
@@ -749,18 +903,22 @@
       const div = document.createElement('div');
       if (!pageNum) {
         div.className = 'book-page empty-cover';
-        div.textContent = sideLabel === '좌측' ? '앞표지 안쪽' : '뒷표지 안쪽';
+        div.textContent = sideLabel === '좌측' ? '앞표지 바깥' : '뒷표지 바깥';
         return div;
       }
       const isBlank = pageNum > state.totalPages;
       const memo = (state.memos[pageNum] || '').trim();
+      const pat = state.patterns[pageNum] || 'plain';
       const loc = locMap[pageNum];
-      div.className = `book-page ${isBlank ? 'blank' : ''}`;
+
+      div.className = ['book-page', isBlank ? 'blank' : '', getPatternClass(pageNum)].filter(Boolean).join(' ');
       div.innerHTML = `
         <div class="book-page-top"><span>${sideLabel}</span><span>${loc ? `${loc.sigNum}대지 · ${loc.sheetNum}장 · ${loc.side}` : ''}</span></div>
         <div class="book-page-num">${isBlank ? '백지' : pageNum}</div>
-        <div>
-          ${memo ? `<div class="book-memo-box" style="margin-bottom:8px;">📝 ${escapeHtml(memo)}</div>` : ''}
+        ${pat === 'calendar' ? buildMiniCalendarHtml() : ''}
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${memo ? `<div class="book-memo-box">📝 ${escapeHtml(memo)}</div>` : ''}
+          ${buildPatternSelectHtml(pageNum)}
           <button type="button" class="memo-btn" data-page="${pageNum}">${memo ? '메모 편집' : '+ 메모'}</button>
         </div>
       `;
@@ -796,6 +954,17 @@
         </div>
       `).join('');
     }
+
+    document.addEventListener('change', e => {
+      const sel = e.target.closest('[data-pattern-page]');
+      if (!sel) return;
+      const p = Number(sel.dataset.patternPage);
+      const val = sel.value;
+      if (val === 'plain') delete state.patterns[p];
+      else state.patterns[p] = val;
+      savePatterns();
+      renderAll();
+    });
 
     document.addEventListener('click', e => {
       const btn = e.target.closest('[data-page]');
