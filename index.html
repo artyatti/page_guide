@@ -547,7 +547,7 @@
 
     .spread-stage {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       max-width: 920px;
       margin: 0 auto 20px;
       border-radius: 12px;
@@ -568,12 +568,12 @@
       pointer-events: none;
     }
 
-    .book-page { padding: 22px; background-color: #fffefa; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .book-page.empty-cover { background: #ebe6dd; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; }
+    .book-page { padding: 22px; background-color: #fffefa; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
+    .book-page.empty-cover { background: #ebe6dd; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; text-align: center; }
     .book-page.blank { background-color: var(--blank-bg); color: var(--blank-text); }
-    .book-page-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .book-page-top { display: flex; justify-content: space-between; gap: 4px; font-size: 12px; color: var(--muted); }
     .book-page-num { text-align: center; font-size: 38px; font-weight: 800; line-height: 1.1; }
-    .book-memo-box { background: rgba(254, 252, 232, 0.94); border: 1px solid var(--memo-border); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #713f12; }
+    .book-memo-box { background: rgba(254, 252, 232, 0.94); border: 1px solid var(--memo-border); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #713f12; word-break: break-word; }
 
     .slider-row { max-width: 920px; margin: 0 auto 14px; display: flex; align-items: center; gap: 12px; }
     .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); }
@@ -597,8 +597,22 @@
     .memo-item { border: 1px solid var(--memo-border); background: var(--memo-bg); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; cursor: pointer; }
 
     @media (max-width: 720px) {
-      .spread-stage { grid-template-columns: 1fr; min-height: auto; }
-      .spread-stage::after { display: none; }
+      main { padding: 12px; }
+      .flipbook-wrap { padding: 12px; }
+      .spread-stage { min-height: 280px; border-radius: 8px; }
+      .book-page { padding: 8px 6px; gap: 6px; }
+      .book-page-top { flex-direction: column; gap: 1px; font-size: 9px; }
+      .book-page-num { font-size: 22px; }
+      .book-memo-box { padding: 5px 6px; font-size: 10px; border-radius: 6px; }
+      .book-page .pattern-select,
+      .book-page .memo-btn { padding: 4px 4px; font-size: 10px; border-radius: 6px; }
+      .book-page .mini-mh-head,
+      .book-page .mini-wv-head { font-size: 7px; padding: 1px 0; }
+      .book-page .mini-mh-cell { height: 18px; }
+      .book-page .mini-wv-body { height: 92px; padding: 4px 1px; gap: 6px; }
+      .book-page .mini-wh-box { min-height: 26px; padding: 2px 3px; }
+      .book-page .mini-wh-label { font-size: 7px; }
+      .book-page .chk-box { width: 6px; height: 6px; }
       .sheets-grid { gap: 10px; }
       .sheet-card { padding: 10px; }
       .page-slot { padding: 8px; }
@@ -634,7 +648,7 @@
       <div class="controls-grid">
         <div class="field">
           <label for="totalPagesInput">전체 페이지 수 (최대 1,600)</label>
-          <input type="number" id="totalPagesInput" min="2" max="1600" step="1" value="32" />
+          <input type="number" id="totalPagesInput" min="2" max="1600" step="1" value="192" />
         </div>
         <div class="field">
           <label for="sigSizeSelect">대지 단위</label>
